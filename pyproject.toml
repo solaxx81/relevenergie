@@ -1,0 +1,54 @@
+[project]
+name = "relevenergie"
+version = "0.1.0"
+description = "Relevé des consommations journalières sur sites Enedis et Veolia"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+tagmaster = "tagmaster.main:main"
+
+[tool.uv]
+managed = true
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.pyright]
+include = ["src","tests","sandbox"]
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",         # Exclut .git, .venv, .ruff_cache
+    "**/*.egg-info",
+    ".venv"
+]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["src"]
+pythonVersion = "3.14"
+typeCheckingMode = "basic"
+
+[tool.ruff]
+src = ["src"]
+line-length = 120
+target-version = "py314"
+extend-exclude = [".venv", "**/__pycache__"]
+
+[tool.ruff.lint]
+select = ["A", "E", "F", "W", "D", "I", "UP", "B"]
+ignore = ["D100", "D202", "D205", "D212", "D400", "D401", "D403", "D415"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
